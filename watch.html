@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stopwatch + Clock</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100vh;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding-top: 30px;
+    }
+
+    /* Big clock at the top */
+    #clock {
+      padding: 20px;
+      color: bisque;
+      font-size: 3em;         
+      background-color: black;
+      border: 3px solid aqua;
+       margin-left: 37%;
+                margin-right: 33%;
+                margin-top: 10%;
+      border-radius: 50px;
+      box-shadow: 0 0 20px aqua;
+      text-align: center;
+      width: 300px;
+      
+    }
+
+    /* Stopwatch display */
+    #display {
+      font-size: 2em;
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 3px solid aqua;
+      width: 200px;
+      border-radius: 10px;
+      background: black;
+      text-align: center;
+    }
+
+    /* Buttons side by side */
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+    }
+    #start { background: green; color: white; }
+    #stop { background: red; color: white; }
+    #reset { background: orange; color: white; }
+  </style>
+</head>
+<body>
+  <!-- Clock at the top -->
+  <h1 id="clock"></h1>
+
+  <!-- Stopwatch below -->
+  <div id="display">00:00:00</div>
+  <div class="buttons">
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <button id="reset">Reset</button>
+  </div>
+
+  <script>
+    // Stopwatch logic
+    let startTime, updatedTime, difference, timerInterval;
+    let running = false;
+    const display = document.getElementById("display");
+
+    document.getElementById("start").onclick = function() {
+      if (!running) {
+        startTime = new Date().getTime() - (difference || 0);
+        timerInterval = setInterval(updateTime, 10);
+        running = true;
+      }
+    };
+
+    document.getElementById("stop").onclick = function() {
+      if (running) {
+        clearInterval(timerInterval);
+        difference = new Date().getTime() - startTime;
+        running = false;
+      }
+    };
+
+    document.getElementById("reset").onclick = function() {
+      clearInterval(timerInterval);
+      running = false;
+      difference = 0;
+      display.textContent = "00:00:00";
+    };
+
+    function updateTime() {
+      updatedTime = new Date().getTime() - startTime;
+      let ms = Math.floor((updatedTime % 1000) / 10);
+      let sec = Math.floor((updatedTime / 1000) % 60);
+      let min = Math.floor((updatedTime / (1000 * 60)) % 60);
+
+      display.textContent =
+        (min < 10 ? "0" + min : min) + ":" +
+        (sec < 10 ? "0" + sec : sec) + ":" +
+        (ms < 10 ? "0" + ms : ms);
+    }
+
+    // Clock logic
+    function myclock() {
+      let now = new Date();
+      let h = now.getHours();
+      let m = now.getMinutes();
+      let s = now.getSeconds();
+      let mer = "AM";
+      if (h >= 12) mer = "PM";
+      if (h > 12) h -= 12;
+      if (h < 10) h = "0" + h;
+      if (m < 10) m = "0" + m;
+      if (s < 10) s = "0" + s;
+      document.getElementById("clock").innerHTML = h + ":" + m + ":" + s + " " + mer;
+    }
+    setInterval(myclock, 1000);
+  </script>
+</body>
+</html>
